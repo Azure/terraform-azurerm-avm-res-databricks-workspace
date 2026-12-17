@@ -27,9 +27,13 @@ provider "azurerm" {
 ## Section to provide a random Azure region for the resource group
 # This allows us to randomize the region for the resource group.
 module "regions" {
+  source  = "Azure/avm-utl-regions/azurerm"
+  version = "0.15.0"
+
+  location = "eastus"
   # checkov:skip=CKV_TF_1
-  source  = "Azure/regions/azurerm"
-  version = "0.8.0"
+  enable_telemetry = var.enable_telemetry
+  is_recommended   = true
 }
 
 # This allows us to randomize the region for the resource group.
@@ -123,9 +127,9 @@ Version: 0.2.0
 
 ### <a name="module_regions"></a> [regions](#module\_regions)
 
-Source: Azure/regions/azurerm
+Source: Azure/avm-utl-regions/azurerm
 
-Version: 0.8.0
+Version: 0.15.0
 
 <!-- markdownlint-disable-next-line MD041 -->
 ## Data Collection
